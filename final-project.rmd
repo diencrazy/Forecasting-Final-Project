@@ -1,0 +1,1465 @@
+---
+documentclass: article
+papersize: letter
+fontsize: 11pt
+keywords: lynx, hare
+output:
+  pdf_document:
+    latex_engine: xelatex
+    number_sections: true
+  word_document: default
+header-includes:
+- \usepackage{fontspec}
+- \setmainfont{Times New Roman}
+- \usepackage[utf8]{inputenc}
+- \usepackage{amsthm,amsmath,amsfonts,amssymb,graphicx,mathtools,arydshln}
+- \usepackage{tocloft}
+- \usepackage{physics}
+- \usepackage{tikz}
+- \usepackage{mdframed}
+- \usepackage{geometry}
+- \geometry{a4paper, margin=1.5cm}
+- \usepackage{setspace}
+- \usepackage{parskip}
+- \usepackage{indentfirst}
+- \usepackage{enumerate}
+- \usepackage{fixmath}
+- \usepackage{enumitem}
+- \usepackage{xcolor, soul}
+- \sethlcolor{green}
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+\begin{titlepage}
+
+\begin{mdframed}[linewidth=2pt, roundcorner=5pt,linecolor=blue!35!black, innerleftmargin=1cm, innerrightmargin=1cm, innertopmargin=1cm, innerbottommargin=1cm]
+
+\centering
+\Large{\textbf{ĐẠI HỌC QUỐC GIA TP.HCM}}\\
+\Large{\textbf{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}} \\
+\Large{\textbf{KHOA TOÁN - TIN HỌC}} \\
+\vspace{1cm}
+
+\includegraphics[width=8cm]{D:/TH_MHTKKTNC/logo.jpg}
+
+\vspace{0.5cm}
+\textbf{BÁO CÁO ĐỒ ÁN CUỐI KỲ}\\
+\textbf{Môn Dự Báo}\\
+
+\vspace{2cm}
+
+\begin{flushleft}
+\textbf{Nhóm 9:}
+\begin{itemize}
+  \item Võ Thị Hồng Gấm - 21110281
+  \item Đoàn Thị Kỳ Duyên - 21110280
+  \item Đàm Thị Hà - 21110283
+  \item Lê Bá Hải - 21110287
+\end{itemize}
+\textbf{Giảng viên hướng dẫn: TS. Nguyễn Tiến Đạt}
+\end{flushleft}
+
+\vspace{3.7cm}
+
+\textbf{Thành phố Hồ Chí Minh -- Năm 2025}
+
+\end{mdframed}
+
+\end{titlepage}
+
+\newpage
+\renewcommand{\contentsname}{Mục lục}
+\tableofcontents
+
+\newpage
+
+# Phần 1: Bài tập lý thuyết.
+
+## Measure of dependence
+
+\textbf{Bài tập 1} . Chứng minh rằng hàm autocovariance có thể được viết
+lại thành \begin{align*}
+\gamma_X(s,t) \equiv \gamma_X(s,t) = \mathbb{E}[(X_s - \mu_s)(X_t - \mu_t)] = \mathbb{E}(X_sX_t)-\mu_s\mu_t\quad \text{với} \quad \mathbb{E}[X_t] = \mu_t 
+\end{align*}
+
+\textbf{Giải bài tập 1} \begin{align*}
+\gamma_X(s,t) &= \mathbb{E}[(X_s - \mu_s)(X_t - \mu_t)] \\
+&= \mathbb{E}[X_sX_t - \mu_tX_s - \mu_sX_t + \mu_s\mu_t] \\
+&= \mathbb{E}[X_sX_t] - \mu_t\mathbb{E}[X_s] - \mu_s\mathbb{E}[X_t] + \mu_s\mu_t \\
+&= \mathbb{E}[X_sX_t] - \mu_t\mu_s - \mu_s\mu_t + \mu_s\mu_t \\
+&= \mathbb{E}[X_sX_t] - \mu_t\mu_s
+\end{align*}
+
+## Stationary time series
+
+\textbf{Bài tập 2} . Xét time series
+    $$X_t = \beta_1 + \beta_2t + W_t,$$
+Trong đó $\beta_1$ và $\beta_2$ là các hằng số đã biết, còn $W_t$ là white noise với Var$(W_t)$ = $\sigma^2_W$
+\begin{enumerate}[label=\alph*)]
+    \item $ X_t $ có phải là quá trình dừng (stationary process) hay không?
+    \item Chứng tỏ rằng $ Y_t := X_t - X_{t-1} $ là một quá trình dừng.
+    \item Xét \textbf{moving-average} series $ V_t $ với
+    $$ V_t := \frac{1}{2q +1} \displaystyle \sum_{j=-q}^{q}X_{t-j} $$ \\
+    Chứng tỏ rằng hàm trung bình của moving-average $ V_t $ là $ \mu_{V_t} = \beta_1 +\beta_2t $ , và hãy tính hàm autocovariance của $ V_t $.
+\end{enumerate}
+
+\textbf{Giải bài tập 2}
+
+\begin{enumerate}[label=\alph*)]
+    \item Ta xét
+    \begin{enumerate}[label = (\roman*)]
+    \item Hàm trung bình của $ X_t $ là:
+    $$
+    \mu_{X_t} = \mathbb{E}(X_t) 
+    = \beta_1 + \beta_2 t + \mathbb{E}(W_t) 
+    = \beta_1 + \beta_2 t \quad (\text{do} \ W_t \ \text{là white noise nên} \ \mathbb{E}(W_t) = 0)  
+    $$
+    Ta thấy $ \mu_{X_t} $ phụ thuộc vào biến  t . \\
+    Vậy từ (i) cho ta time series $ X_t $ không là một quá trình dừng.
+    \end{enumerate}
+    \item Ta có 
+    \begin{align*}
+        Y_t &= X_t - X_{t-1} \\
+        &= \beta_1 + \beta_2t + W_t - [ \beta_1 + \beta_2(t-1) + W_{t-1}] \\
+        &= \beta_1 + \beta_2t + W_t - \beta_1 - \beta_2(t-1) - W_{t-1}] \\
+        &= \beta_2 + W_t - W_{t-1} 
+    \end{align*}
+    Ta xét
+    \begin{enumerate}[label = (\roman*)]
+    \item Hàm trung bình của $Y_t$ là:
+    $$
+    \mu_{Y_t} = \mathbb{E}(Y_t) 
+    = \mathbb{E}[\beta_2 + W_t - W_{t-1}]
+    = \beta_2 + \mathbb{E}[W_t] - \mathbb{E}[W_{t-1}]
+    = \beta_2
+    $$
+    Ta thấy $ \mu_Y(t) $ không phụ thuộc vào biến t . \\
+    \item Hàm autocovariance của $ Y_t $ là:
+    \begin{align*}
+        \gamma_Y(t,s) &= \text{Cov}(Y_t,Y_s) \\
+        &= \text{Cov}(\beta_2 + W_t - W_{t-1}, \beta_2 + W_s - W_{s-1}) \\
+        &= \text{Cov}(\beta_2, \beta_2) + \text{Cov}(\beta_2, W_s) - \text{Cov}(\beta_2, W_{s-1}) \\
+        &\quad + \text{Cov}(W_t, \beta_2) + \text{Cov}(W_t, W_s) - \text{Cov}(W_t, W_{s-1}) \\
+        &\quad - \text{Cov}(W_{t-1}, \beta_2) - \text{Cov}(W_{t-1}, W_s) + \text{Cov}(W_{t-1}, W_{s-1}) \\
+        &= \text{Cov}(W_t, W_s) - \text{Cov}(W_t, W_{s-1}) - \text{Cov}(W_{t-1}, W_s) + \text{Cov}(W_{t-1}, W_{s-1})
+    \end{align*}
+    Do Cov(X,a) = 0, với a là hằng số.
+    Suy ra hàm autocovariance của \( Y_t \)
+   \begin{align*}
+    \gamma_Y(t,s) = 
+    \left\{
+    \begin{array}{ll}
+        2\sigma^2_W & , \quad t = s \\
+        \\
+        -\sigma^2_W & , \quad |t-s| = 1 \\
+        \\
+        0 & , \quad |t-s| > 1
+    \end{array}
+    \right.
+    \end{align*}
+    Ta thấy $ \gamma_Y(t,s) $ chỉ phụ thuộc vào khoảng cách giữa $ t $ và $ s $.
+    \end{enumerate}
+    Vậy từ (i) và (ii) cho ta time series $ Y_t $  là một quá trình dừng.
+    \item Ta có 
+    \begin{enumerate}[label=(\roman*)]
+        \item Hàm trung bình
+        \begin{align*}
+            \mu_V(t) = \mathbb{E}(V_t) &= \mathbb{E} \Big( \frac{1}{2q+1}\displaystyle \sum_{j=-q}^{q}X_{t-j} \Big) \\
+            &= \frac{1}{2q+1} \mathbb{E} \Big(\displaystyle \sum_{j=-q}^{q}X_{t-j} \Big) \\
+            &= \frac{1}{2q+1} \displaystyle \sum_{j=-q}^{q} \mathbb{E}[X_{t-j}] \\
+            &= \frac{1}{2q+1} \displaystyle \sum_{j=-q}^{q} [\beta_1 + \beta_2(t-j)] \\
+            &= \frac{1}{2q+1} \Big[\displaystyle \sum_{j=-q}^{q} (\beta_1 + \beta_2t) - \displaystyle \sum_{j=-q}^{q}j \Big] \\
+            &= \frac{1}{2q+1} \Big[(\beta_1 + \beta_2t) \displaystyle \sum_{j=-q}^{q}1  - \displaystyle \sum_{j=-q}^{q}j \Big] \\
+            &= \frac{1}{2q+1} [(\beta_1 + \beta_2t) (2q + 1)  - 0] \\
+            &= \beta_1 + \beta_2t 
+        \end{align*}
+    \textit{Do} \( \displaystyle \sum_{j=-q}^{q}1 = 2q +1 \) \\
+    \textit{và} \( \displaystyle \sum_{j=-q}^{q}j = -q + (-q+1)  +...+ (-1) + 0 + 1 + ... + (q-1) + q = 0 \)\\
+        \item Hàm autocovariance
+        \begin{align*}
+            \gamma_V(t,s) &= Cov(V_t,V_s) \\
+            &= \mathbb{E}[(V_t - \mathbb{E}(V_t))(V_s - \mathbb{E}(V_s))] \\
+            &= Cov \Big( \frac{1}{2q+1} \displaystyle \sum_{j=-q}^{q}X_{t-j} , \frac{1}{2q+1} \displaystyle \sum_{k=-q}^{q}X_{s-k} \Big) \\
+            &= \frac{1}{(2q+1)^2} \displaystyle \sum_{j=-q}^{q} \displaystyle \sum_{k=-q}^{q} Cov(X_{t-j},X_{s-k}) \\
+        \end{align*}
+    Ta tính: 
+    \begin{align*}
+        Cov(X_{t-j},X_{s-k})
+        &= \mathbb{E}[(X_{t-j} - \mathbb{E}(X_{t-j}))(X_{s-k} - \mathbb{E}(X_{s-k}))] \\
+        &= \mathbb{E}(W_{t-j}W_{s-k})
+    \end{align*}
+    Do \( X_{t-j} - \mathbb{E}(X_{t-j}) = W_{t-j} \) \\
+    \\
+    Cho nên ta thu được: 
+    \begin{align*}
+        \gamma_V(t,s) =  \frac{1}{(2q+1)^2} \displaystyle \sum_{j=-q}^{q} \displaystyle \sum_{k=-q}^{q} Cov(W_{t-j},W_{s-k})
+    \end{align*}
+    Suy ra hàm autocovariance của \( V_t \) :
+    \begin{align*}
+        \gamma_V(t,s) =
+        \left\{
+        \begin{array}{ll}
+            \frac{(2q+1)-k}{(2q+1)^2}\sigma^2_W & , \quad |t-s| = k, k \in \left\{ 0,1,2,...,2q \right\} \\
+            \\
+            0 & , \quad |t-s| > 2q
+        \end{array}
+        \right.
+    \end{align*}
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{Bài tập 3} . Hai time series $X_t$ và $Y_t$ gọi là dừng đồng thời (\textit{jointly stationary}) nếu $X_t$ và $Y_t$ là các time series dừng, và xét hàm cross-covariance, với $h \in \{0, \pm 1, \pm 2, \dots\}$,
+\[
+\gamma_{X;Y}(h) = \text{Cov}(X_{t+h}, Y_t) = \mathbb{E}\left[ \big(X_{t+h} - \mathbb{E}(X_t)\big)\big(Y_t - \mathbb{E}(Y_t)\big) \right],
+\]
+thì hàm cross-covariance $\gamma_{X;Y}(h)$ chỉ phụ thuộc vào $h$ (KHÔNG phụ thuộc giá trị cụ thể của $t$).
+
+Cho $X_t$ và $Y_t$ là hai quá trình dừng đồng thời (\textit{jointly stationary}). Xét hàm \textbf{cross-correlation} (CCF)
+\[
+\rho_{X;Y}(h) := \frac{\gamma_{X;Y}(h)}{\sqrt{\gamma_X(0) \times \gamma_Y(0)}}.
+\]
+Chứng minh $\rho_{Y;X}(-h) = \rho_{X;Y}(h)$ với mọi $h \in \{0, \pm 1, \pm 2, \dots\}$.
+
+\textbf{Giải bài tập 3}
+
+Ta có định nghĩa hàm cross-covariance:
+\begin{align*}
+\gamma_{X;Y}(h) &= \text{Cov}(X_{t+h}, Y_t) = \mathbb{E}\left[\left(X_{t+h} - \mathbb{E}(X_t)\right)\left(Y_t - \mathbb{E}(Y_t)\right)\right]. \\
+\text{Đặt }t' &= t+h \Rightarrow t = t'-h \\
+\Rightarrow \gamma_{X;Y}(h) &= \mathbb{E}\left[\left(X_{t+h} - \mathbb{E}(X_{t+h})\right)\left(Y_t - \mathbb{E}(Y_t)\right)\right]\\
+&= \mathbb{E}\left[\left(X_{t'} - \mathbb{E}(X_{t'})\right)\left(Y_{t'-h} - \mathbb{E}(Y_{t'-h})\right)\right] \\
+&= \mathbb{E}\left[\left(Y_{t'-h} - \mathbb{E}(Y_{t'-h})\right)\left(X_{t'} - \mathbb{E}(X_{t'})\right)\right] \\
+&= \gamma_{Y;X}(-h)
+\end{align*}
+
+Suy ra, 
+$$
+\gamma_{X;Y}(h) = \gamma_{Y;X}(-h)
+$$
+Xét hàm cross-correlation:
+$$
+\rho_{X;Y}(h) = \frac{\gamma_{X;Y}(h)}{\sqrt{\gamma_X(0) \cdot \gamma_Y(0)}}.
+$$
+Tương tự:
+$$
+\rho_{Y;X}(-h) = \frac{\gamma_{Y;X}(-h)}{\sqrt{\gamma_Y(0) \cdot \gamma_X(0)}}.
+$$
+Thay $\gamma_{Y;X}(-h) = \gamma_{X;Y}(h)$, ta được:
+$$
+\rho_{Y;X}(-h) = \frac{\gamma_{X;Y}(h)}{\sqrt{\gamma_Y(0) \cdot \gamma_X(0)}}.
+$$
+Do $\sqrt{\gamma_X(0) \cdot \gamma_Y(0)} = \sqrt{\gamma_Y(0) \cdot \gamma_X(0)}$, nên:
+$$
+\rho_{Y;X}(-h) = \rho_{X;Y}(h).
+$$
+Vậy ta đã chứng minh được:
+$\rho_{Y;X}(-h) = \rho_{X;Y}(h), \quad \forall h \in \{0, \pm1, \pm2, \dots\}.$
+
+\textbf{Bài tập 4.} Xét hai time series \begin{align*}
+    X_t = W_t \quad \text{ và } \quad Y_t = W_t - \theta W_{t-1} + U_t ,
+\end{align*} trong đó $W_t$ và $U_t$ là các white nosie độc lập, với
+phương sai lần lượt là $Var(W_t) = \sigma^2_W$ và
+$Var(U_t) = \sigma^2_U$, còn $\theta$ là hằng số nào đó.
+
+\begin{enumerate}[label=\alph*)]
+    \item Tính hàm ACF \( \rho_Y(h) \) với \( h = 0, \pm 1, \pm 2\, ...\) của time series \( Y_t \) như hàm số theo các biến \( \sigma^2_W \) , \( \sigma^2_U \) và \( \theta \). 
+    \item Xác định hàm \textbf{cross-correlation} (CCF) \( \rho_{X;Y} \) giữa \( X_t \) và \( Y_t \). 
+    \item Chứng tỏ \( X_t \) và \( Y_t \) là \textit{jointly stationary}.
+\end{enumerate}
+
+\textbf{Giải bài tập 4:}
+
+\begin{enumerate}[label=\alph*)]
+\item Đầu tiên ta tính hàm autocovariance của $Y_t$ như sau:
+\begin{align*}
+    \gamma_Y(h) &= Cov(Y_{t+h}, Y_t)\\
+    &= Cov(W_{t+h} - \theta W_{t+h-1} + U_{t+h}, W_t -\theta W_{t-1} + U_t) \\
+    &= Cov(W_{t+h},W_t) - \theta Cov(W_{t+h}, W_{t-1}) + Cov(W_{t+h},U_t)\\
+    & - \theta Cov(W_{t+h-1},W_t) + \theta^2 Cov(W_{t+h-1}, W_{t-1}) - \theta Cov(W_{t+h-1},U_t)\\
+    &+ Cov(U_{t+h},W_t) - \theta Cov(U_{t+h}, W_{t-1}) + Cov(U_{t+h},U_t) \\
+    &= Cov(W_{t+h},W_t) - \theta Cov(W_{t+h}, W_{t-1})- \theta Cov(W_{t+h-1},W_t) \\
+    &+ \theta^2 Cov(W_{t+h-1}, W_{t-1})+ Cov(U_{t+h},U_t)
+\end{align*}
+    \begin{itemize}
+        \item Nếu  h = 0,
+        \begin{align*}
+            \gamma_Y(0) &= Cov(W_{t},W_t) - \theta Cov(W_{t}, W_{t-1}) - \theta Cov(W_{t-1},W_t) \\
+            &+ \theta^2 Cov(W_{t-1}, W_{t-1})+ Cov(U_{t},U_t)\\
+        &= \sigma_W^2 - \theta \times 0 - \theta \times 0 + \theta^2 \times \sigma_W^2 + \sigma_U^2\\
+        &= (1 + \theta^2)\sigma_W^2 + \sigma_U^2
+        \end{align*}
+        \item Nếu  h = 1,
+        \begin{align*}
+            \gamma_Y(1) &= Cov(W_{t+1},W_t) - \theta Cov(W_{t+1}, W_{t-1}) - \theta Cov(W_{t},W_t) \\
+            &+ \theta^2 Cov(W_{t}, W_{t-1})+ Cov(U_{t+1},U_t)\\
+        &= 0 - \theta \times 0 - \theta \times \sigma_W^2 + \theta^2 \times 0 + 0\\
+        &= - \theta\sigma_W^2 
+        \end{align*}
+        \item Nếu  h = -1,
+        \begin{align*}
+            \gamma_Y(-1) &= Cov(W_{t-1},W_t) - \theta Cov(W_{t-1}, W_{t-1}) - \theta Cov(W_{t-2},W_t) \\
+            &+ \theta^2 Cov(W_{t-2}, W_{t-1})+ Cov(U_{t-1},U_t)\\
+        &= 0 - \theta \times \sigma_W^2 - \theta \times 0 + \theta^2 \times 0 + 0\\
+        &= - \theta\sigma_W^2 
+        \end{align*}
+        \end{itemize}
+        Hàm autocovariance của $Y_t$:
+        $$\gamma_Y(h) = 
+        \begin{cases}
+            (1 + \theta^2)\sigma_W^2 + \sigma_U^2 &  h = 0 \\
+            - \theta\sigma_W^2 &, |h| = 1\\
+            0  &,  |h| > 1
+        \end{cases}$$
+        Suy ra hàm ACF của $Y_t$ là:
+        $$\rho_Y(h) = \frac{\gamma_Y(h)}{\gamma_Y(0)} = 
+        \begin{cases}
+            1 &,  h = 0 \\
+            \frac{- \theta\sigma_W^2}{(1 + \theta^2)\sigma_W^2 + \sigma_U^2} &, |h| = 1\\
+            0  &,  |h| > 1
+        \end{cases}$$
+    \item Xác định hàm cross-correlation (CCF) $\rho_{X;Y}$ giữa $X_t$ và $Y_t$,\\
+    Ta có hàm autocovariance của $X_t$ là
+    $$\gamma_X(h) = Cov(X_{t+h},X_t) = Cov(W_{t+h},W_t) = 
+    \begin{cases}
+        \sigma_W^2 &, h = 0\\
+        0 &, h \neq 0
+    \end{cases}
+    $$
+    Hàm cross-covariance giữa $X_t$ và $Y_t$:
+    \begin{align*}
+        \gamma_{X,Y}(h) &= Cov(X_{t+h},Y_t)\\
+        & = Cov(W_{t+h},W_t -\theta W_{t-1} + U_t)\\
+        &= Cov(W_{t+h},W_t) - \theta Cov(W_{t+h},W_{t-1}) + Cov(W_{t+h},U_t) \\
+        &= Cov(W_{t+h},W_t) - \theta Cov(W_{t+h},W_{t-1})
+    \end{align*}
+    \begin{itemize}
+        \item Nếu h = 0, 
+        \begin{align*}
+            \gamma_{X,Y}(0) &= Cov(W_{t},W_t) - \theta Cov(W_{t},W_{t-1})\\
+            &= \sigma_W^2 - \theta \times 0 = \sigma_W^2
+        \end{align*}
+        \item Nếu h = 1,
+        \begin{align*}
+            \gamma_{X,Y}(0) &= Cov(W_{t+1},W_t) - \theta Cov(W_{t+1},W_{t-1})\\
+            &= 0 - \theta \times 0 = 0
+        \end{align*}
+        \item Nếu h = -1,
+        \begin{align*}
+            \gamma_{X,Y}(0) &= Cov(W_{t-1},W_t) - \theta Cov(W_{t-1},W_{t-1})\\
+            &= 0 - \theta \times \sigma_W^2 = - \theta \sigma_W^2
+        \end{align*}
+    \end{itemize}
+    Suy ra hàm cross-covariance giữa $X_t$ và $Y_t$ là:
+    $$\gamma_{X,Y}(h)=\begin{cases}
+        \sigma_W^2 &, h = 0\\
+        - \theta \sigma_W^2 &, h = -1\\
+        0 &, h \neq \{0, -1\}
+    \end{cases}$$
+    Vậy ta thu được hàm CCF giữa $X_t$ và $Y_t$ như sau:
+    $$ \rho_{X,Y}(h) = \frac{\gamma_{X,Y}(h)}{\sqrt{\gamma_{X}(0)\times \gamma_{Y}(0)}} =
+    \begin{cases}
+        \frac{\sigma_W^2}{\sqrt{\sigma_W^2 [(1 + \theta^2)\sigma_W^2 + \sigma_U^2] }}  &, h = 0\\
+        \frac{- \theta \sigma_W^2}{\sqrt{\sigma_W^2 [(1 + \theta^2)\sigma_W^2 + \sigma_U^2] }} &, h = -1\\
+        0 &, h \neq \{0,-1\}
+    \end{cases}
+    $$
+
+    \item Chứng tỏ $X_t$ và $Y_t$ là jointly stationary
+    \begin{enumerate}[label= \roman*)]
+        \item Ta có $X_t = W_t$ mà $W_t$ là white noise là một quá trình dừng nên $X_t$ cũng là một quá trình dừng.
+        \item Ta có hàm trung bình của $Y_t$:
+        $$\mu_Y(t) = \mathbb{E}(Y_t)=\mathbb{E}(W_t - \theta W_{t-1}+U_t) = \mathbb{E}(W_t) - \theta \mathbb{E}(W_{t-1}) + \mathbb{E}(U_t) = 0 - \theta \times 0 + 0 = 0 $$
+        Hàm trung bình của $Y_t$ bằng 0 không phụ thuộc vào biến $t$ và hàm autocovariance (ở câu a) chỉ phụ thuộc vào độ trễ h nên $Y_t$ là một quá trình dừng.
+        \item   Ta lại có hàm cross-covariance giữa $X_t$ và $Y_t$ (ở câu b) chỉ phụ thuộc vào độ trễ h.
+        
+        Với 3 ý trên thì $X_t$ và $Y_t$ là dừng đồng thời.
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{Bài tập 5} . Cho $W_t$ là một Gaussian white noise,
+$t = 0,\pm 1, \pm 2, ...,$ và xét \begin{align*}
+    X_t = W_tW_{t-1} , 
+\end{align*} Xác định hàm trung bình (mean function) và hàm
+autocovariance của $X_t$ . Kết luận xem $X_t$ có phải quá trình dừng hay
+không.
+
+\textbf{Giải bài tập 5}
+
+\begin{enumerate}[label=\roman*)]
+\item Hàm trung bình của $X_t$:
+    $$\mu_X(t) = \mathbb{E}(W_tW_{t-1})=\mathbb{E}(W_t)\mathbb{E}(W_{t-1}) = 0\times 0 = 0,$$
+     không phụ thuộc vào biến $t$.
+    \item Hàm autocovariance của $X_t$:
+    \begin{align*}
+    \text{$\bullet$ Tại $h\neq 0$, }\\
+        \gamma_X(h) &= Cov(X_{t+h}, X_t) = \mathbb{E}[(X_{t+h} - \mathbb{E}(X_t))(X_t - \mathbb{E}(X_t))]\\
+        &= \mathbb{E}[(X_{t+h} - 0)(X_t - 0)]= \mathbb{E}(X_{t+h}X_t)\\
+        &= \mathbb{E}(W_{t+h}W_{t+h-1}W_tW_{t-1})\\
+        &= \mathbb{E}(W_{t+h})\mathbb{E}(W_{t+h-1})\mathbb{E}(W_t)\mathbb{E}(W_{t-1})\\
+        &= 0\\
+    \text{$\bullet$ Tại $h= 0$, }\\
+        \gamma_X(0) &= Cov(X_{t}, X_t) = Var(X_t) = Var(W_tW_{t-1}) = Var(W_t)Var(W_{t-1})\\
+        &= \sigma_W^2 \times \sigma_W^2 = \sigma_W^4
+    \end{align*}
+    Suy ra hàm autocovariance của $X_t$ là
+    $$\gamma_X(h) = \begin{cases}
+        \sigma_W^4 &, h  = 0\\
+        0 &, h \neq 0
+    \end{cases}$$
+    và chỉ phụ thuộc vào độ trễ h.\\
+    Vậy với 2 ý trên thì $X_t$ là một quá trình dừng.
+\end{enumerate}
+
+## ARMA and ARIMA models
+
+\textbf{Bài tập 6} . Hãy xác định các mô hình \textbf{ARMA} (p, q) sau
+(lưu ý về vấn đề dư thừa tham số cần thiết (parameter redundancy) trong
+mô hình \textbf{ARMA}), và xác định xem mỗi quá trình \textbf{ARMA} này
+có thỏa tính chất \textit{causal} và/hoặc \textit{invertible} hay không:
+
+\begin{enumerate}[label=\alph*)]
+    \item \( X_t = 0.8 X_{t-1} - 0.15 X_{t-2} + W_t - 0.3 W_{t-1} \)
+    \item \( X_t = X_{t-1} - 0.50 X_{t-2} + W_t - W_{t-1} \)
+\end{enumerate}
+
+\textbf{Giải bài tập 6}
+
+\begin{enumerate}[label=\alph*)]
+  \item Ta có
+    \[
+    X_t = 0.8 X_{t-1} - 0.15 X_{t-2} + W_t - 0.3 W_{t-1}
+    \]
+    \[
+    \iff X_t - 0.8 X_{t-1} + 0.15 X_{t-2} = W_t - 0.3 W_{t-1}
+    \]
+    \(\Rightarrow\) \text{ Nhận định sơ bộ: đây có dạng \textbf{ARMA}(2,1) model.}\\
+    Với
+    \[
+    X_t - 0.8 X_{t-1} + 0.15 X_{t-2} = W_t - 0.3 W_{t-1}
+    \]
+    \[
+    \iff (1 - 0.8 B + 0.15 B^2 ) X_t = (1 - 0.3 B) W_t
+    \]
+    Do đó:
+    \begin{enumerate}[label=+]
+      \item  \(
+        \phi(B) = 1 - 0.80 B + 0.15 B^2 \quad
+        \Rightarrow \quad \text{Đa thức : } \phi(z) = 1 - 0.80 z + 0.15 z^2 
+        \)
+    \item
+        \(
+        \theta(B) = 1 - 0.3 B \quad
+        \Rightarrow \quad \text{Đa thức : } \theta(z) = 1 - 0.3 z
+        \)
+    \end{enumerate}
+    Kiểm tra xem  \(\phi(z)\) và \(\theta(z)\) có nhân tử chung hay không: 
+    $$
+    \phi(z) = (1 - 0.3 z)(1 - 0.5 z) \\
+    \text{và } \theta(z) = (1 - 0.30 z) $$
+    Nhân tử chung là: \((1 - 0.30 z)\) \\
+    Rút gọn: \(\phi(z) = 1 - 0.50 z\) và \(\theta(z) = 1\) \\
+    Sau khi rút gọn nhân tử chung, ta thấy:
+    \begin{enumerate}[label=.]
+        \item 
+        \(
+        \phi(z) = 1 - 0.50 z = 0 \quad
+        \Rightarrow \quad \text{Nghiệm : } z_0 = 2
+        \) \\ 
+        Ta thấy nghiệm của \(\phi(z) : \abs{z_0} > 1 \), cho nên thỏa tính chất \textbf{causal}.
+    \end{enumerate}
+    Vậy, ta thu được mô hình:$$
+    (1 - 0.5 B)X_t = W_t \\
+    \iff X_t - 0.5X_{t-1} = W_t
+    $$
+    Suy ra, \textbf{ARMA}(1,0) model hay \textbf{AR}(1) model thỏa tính chất \textbf{causal}.
+  \item Ta có
+    \[
+      X_t = X_{t-1} - 0.5 X_{t-2} + W_t - W_{t-1} 
+    \]
+    \[
+     \iff X_t - X_{t-1} + 0.5 X_{t-2} = W_t - W_{t-1}
+    \]
+    \(\Rightarrow\) \text{ Nhận định sơ bộ: đây có dạng \textbf{ARMA}(2,1)}\\
+    Với
+    \[
+     X_t - X_{t-1} + 0.5 X_{t-2} = W_t - W_{t-1}
+    \]
+    \[
+    \iff (1 -  B + 0.5 B^2 ) X_t = (1 -  B) W_t
+    \]
+    Do đó:
+    \begin{enumerate}[label=+]
+        \item 
+        \(
+        \phi(B) = 1 -  B + 0.5 B^2  \quad
+        \Rightarrow \quad \text{Đa thức : } \phi(z) = 1 - z + 0.5 z^2
+        \)
+        \item 
+        \(
+        \theta(B) = 1 - B \quad
+        \Rightarrow \quad \text{Đa thức : } \theta(z) = 1 - z
+        \)
+    \end{enumerate}
+     Kiểm tra xem  \(\phi(z)\) và \(\theta(z)\) có nhân tử chung hay không: \\
+    \begin{center}
+    \(\phi(z) = 1 - z + 0.5 z^2 \) \\
+    và \(\theta(z) = 1 - z\) \\    
+    \end{center}
+  Không có nhân tử chung. Suy ra
+    \begin{enumerate}[label=.]
+        \item 
+        \(
+        \phi(z) = 1 - z + 0.5 z^2 = 0  \quad
+        \Rightarrow \quad \text{Nghiệm : } z_0 = 1 + i \text{ hoặc } z_0 = 1-i 
+        \) \\ 
+        Ta thấy nghiệm của \(\phi(z) : \abs{z_0} > 1 \), cho nên thỏa tính chất \textbf{causal}
+        \item 
+        \(
+        \theta(z) = 1 - z = 0 \quad
+        \Rightarrow \quad \text{Nghiệm : } z_0 = 1
+        \) \\
+        Ta thấy nghiệm của \(\theta(z) : \abs{z_0} = 1 \), cho nên không thỏa tính chất \textbf{invertible}
+    \end{enumerate}
+    Vậy, ta thu được mô hình
+    \begin{align*}
+        (1 -  B + 0.5 B^2 ) X_t = (1 -  B) W_t \\
+        \iff X_t - X_{t-1} + 0.5 X_{t-2} = W_t - W_{t-1}
+    \end{align*}
+     Suy ra, \textbf{ARMA}(2,1) model như nhận định ban đầu nhưng model này chỉ thỏa tính chất \textbf{causal} mà không thỏa tính chất \textbf{invertible}.
+\end{enumerate}
+
+# Phần 2: Phân tích dữ liệu.
+
+## Bài thực hành 1:
+
+### Giới thiệu
+
+Xây dựng mô hình hồi quy tuyến tính bội phù hợp cho dữ liệu này, trong
+đó:
+
+Biến phụ thuộc (biến đáp ứng) $Y$ : Tỷ lệ hoàn vốn (Economic rate-of-return), đo lường tổng hợp tốt nhất hiệu suất tài chính - kinh
+tế của một công ty.
+
+Các biến độc lập (biến giải thích) bao gồm:
+
+$X_1$: Tiền mặt thanh khoản tốt (Good money);
+
+$X_2$: Thặng dư hoạt động gộp (GOS);
+
+$X_3$: Tỷ suất lợi nhuận biên gộp (Operating gross margin rate);
+
+$X_4$: Tỷ lệ giữa dòng tiền và doanh thu (Cash flow/Turnover);
+
+$X_5$: Biên EBIT (EBIT margin);
+
+$X_6$: Tổng nợ trên doanh thu (Total debt turnover).
+
+### Thư viện
+
+```{r, message=FALSE}
+library(ggplot2)
+library(tidyverse)
+library(corrplot)
+```
+### Đọc dữ liệu
+```{r}
+myex1 <- read.csv ("D:/Forecasting_finalproject_24_25/final-project-30firms.csv", header = TRUE)
+glimpse(myex1)
+```
+* Ta thấy ở biến `X2` có giá trị rất lớn so với các biến còn lại, khi thực hiện thống kê sẽ dẫn đến sự không phù hợp cho mô hình, vì thế ta sẽ lấy log cho biến `X2`.
+
+### Kiểm tra giá trị khuyết
+
+```{r}
+anyNA(myex1, recursive = FALSE)
+```
+* Ta sử dụng hàm `anyNA()` để kiểm tra có giá trị khuyết nào trong dữ liệu hay không, với kết quả trả về `FALSE` thì dữ liệu không có giá trị khuyết nào. Ta tiếp tục đi kiểm tra giá trị ngoại lai của dữ liệu.
+
+### Kiểm tra giá trị ngoại lai
+
+```{r}
+boxplot(myex1[c(-1,-4)])
+```
+
+* Từ đồ thị boxplot, ta thấy được ở các biến đều có giá trị ngoại lai, nhưng vì dữ liệu có cỡ mẫu khá nhỏ nên ta không loại bỏ các giá trị ngoại lai ra khỏi dữ liệu.
+
+### Sự tương quan giữa các biến giải thích
+
+```{r}
+cor_my <- cor(myex1, method = "pearson")
+corrplot(cor_my)
+```
+
+- Từ đồ thị hệ số tương quan cho các biến giải thích, ta thấy dường như có sự tương quan giữa biến $X_1$ và $X_6$, và sự tương quan giữa các biến $X_2, X_3, X_4, X_5$.
+
+### Xây dựng mô hình $Y$ theo $X_1,X_2,X_3,X_4,X_5,X_6$
+
+Vì dữ liệu có biến `X2` có giá trị khá lớn so với các biến còn lại, nên ta sẽ lấy logarit cho biến `X2`.
+
+Ta xét mô hình hồi quy như sau:
+$$Y = \beta_0 + \beta_1X_1 + \beta_2\log(X_2) + \beta_3X_3 + \beta_4X_4 + \beta_5X_5 + \beta_6X_6$$
+Mô hình được ước lượng như sau: 
+```{r}
+mylm <- lm(Y ~ X1 + log(X2) + X3 + X4 + X5 + X6 , data = myex1)
+mylm
+```
+**Nhận xét:**
+
+  * Ước lượng $\widehat{\beta_1}$ là âm, vì vậy nếu công ty nào có lượng tiền mặt càng nhiều thì tỷ lệ hoàn vốn sẽ càng thấp.
+  
+  * Ước lượng $\widehat{\beta_2}$ là dương, vì vậy nếu công ty nào có giá trị thặng dư hoạt động gộp càng tăng thì tỷ lệ hoàn vốn cũng sẽ tăng theo.
+  
+  * Ước lượng $\widehat{\beta_3}$ là âm, vì vậy nếu công ty nào có tỷ suất lợi nhuận biên gộp càng cao thì tỷ lệ hoàn vốn sẽ thấp đi.
+  
+  * Ước lượng $\widehat{\beta_4}$ là âm, vì vậy nếu công ty nào có tỷ lệ giữa dòng tiền và doanh thu càng cao thì tỷ lệ hoàn vốn sẽ càng thấp đi.
+  
+  * Ước lượng $\widehat{\beta_5}$ là dương, vì vậy nếu công ty nào có giá trị biên EBIT càng lớn thì tỷ lệ hoàn vốn cũng sẽ lớn dần.
+  
+  * Ước lượng $\widehat{\beta_6}$ là dương, vì vậy nếu công ty nào có tổng nợ trên doanh thu càng nhiều thì tỷ lệ hoàn vốn cũng sẽ tăng theo.
+
+**Kết quả tổng hợp cho mô hình:**
+```{r}
+summary(mylm)
+```
+
+**Kiểm định vai trò của mỗi biến giải thích trong mô hình:**
+
+*Tức là ta đi kiểm định :* $H_0$: $X_i$ = 0 và $H_1$: $\exists X_i \neq$
+0, i = 1, 2, ..., 6.
+
+-   Với biến $X_1$: Với p-value là 0.17827 (\> 0.05), biến này không có ý nghĩa thống kê trong mô hình.
+
+-   Với biến $X_2$ lấy logarit: Với p-value là 0.25640 (\> 0.05), biến này không có ý nghĩa thống kê trong mô hình.
+
+-   Với biến $X_3$: Với p-value là 0.91352 (\> 0.05), biến này không có ý nghĩa thống kê trong mô hình.
+
+-   Với biến $X_4$: Với p-value là 0.17827 (\> 0.05), biến này không có ý nghĩa thống kê trong mô hình.
+
+-   Với biến $X_5$: Với p-value là 0.07773  (\> 0.05), biến này không có ý nghĩa thống kê trong mô hình.
+
+-   Với biến $X_6$: Có p-value là 0.00279 (\< 0.01), có thể khẳng định biến $X_6$ có ý nghĩa thống kê ở mức ý nghĩa 1%.
+
+**Kết luận:**
+
+-   Vậy biến $X_6$ (Tổng nợ trên doanh thu) có ý nghĩa thống kê và ảnh hưởng đáng kể đến biến Y.
+
+-   Các biến $X_1$ (Tiền mặt thanh khoản tốt), $X_2$ (Thặng dư hoạt động
+    gộp), $X_3$(Tỷ suất lợi nhuận biên gộp), $X_4$ (Tỷ lệ giữa dòng
+    tiền và doanh thu) và $X_5$ (Biên EBIT) đều không có ý nghĩa thống kê trong việc giải thích Y, điều này có thể do có sự tương quan giữa các biến giải thích. Vì thế ta có thể xem xét loại bỏ các biến này để đơn giản hóa mô hình.
+
+-   Với hệ số xác định $R^2 = 0.6848$, cho ta thấy khoảng 68.48\% sự biến thiên của $Y$ được giải thích bởi các biến độc lập $X_1, X_2, X_3, X_4, X_5, X_6$.
+
+-   Mô hình hồi quy tổng thể phù hợp với dữ liệu, nhưng vẫn còn khoảng
+    31.52\% sự biến thiên của $Y$ không được giải thích bởi các biến độc
+    lập trong mô hình.
+
+-   F-statistic: p-value rất nhỏ, mô hình tổng thể là có ý nghĩa thống kê.
+
+Để đưa ra mô hình phù hợp hơn ta tiến hành loại bỏ dần các biến độc lập $X_1, X_2, X_3, X_4, X_5$ và xây dựng mô hình mới.
+
+### Loại bỏ biến $X_1$ ra khỏi mô hình ban đầu ta có mô hình M1
+
+```{r}
+mylm_M1 <- lm(Y ~ log(X2)  + X3 + X4 + X5 + X6, data = myex1)
+summary(mylm_M1)
+```
+
+**Nhận xét:**
+
+-   RSE của hai mô hình rất gần nhau (0.05517 so với 0.05623), cho thấy
+    sự khác biệt giữa hai mô hình trong việc dự đoán giá trị $Y$ là
+    không đáng kể.
+
+-   Mô hình ban đầu có Multiple R-squared: 0.6848, cao hơn một chút so
+    với mô hình mới (Multiple R-squared: 0.6583). Điều này cho thấy việc
+    loại bỏ $X_1$ (Tiền mặt thanh khoản tốt) đã làm giảm khả năng giải
+    thích biến thiên của $Y$ (Tỷ lệ hoàn vốn), nhưng mức giảm là rất
+    nhỏ.
+
+-   Cả hai mô hình đều có F-statistic và p-value rất nhỏ, cho thấy mô
+    hình tổng thể có ý nghĩa thống kê. Mô hình mới có F-statistic:
+    9.249, tốt hơn mô hình ban đầu (F-statistic: 8.327), chứng minh rằng
+    việc loại bỏ $X_1$ không làm giảm ý nghĩa tổng thể.
+
+**Ý nghĩa từng biến:**
+
+-   Với biến $X_6$ (Tổng nợ trên doanh thu) có p-value: 0.0039 vẫn còn ý nghĩa thống kê quan
+    trọng trong mô hình.
+
+-   Các biến $X_2,X_3,X_4,X_5$ tiếp tục không có ý nghĩa thống kê (p-value
+    \> 0.05). Điều này cho thấy có thể tiếp tục xem xét loại bỏ thêm các
+    biến không ý nghĩa để cải thiện mô hình.
+    
+Để so sánh 2 mô hình lồng nhau, ta dùng log-likelihood Chi-square test:
+```{r}
+anova(mylm_M1,mylm,  test = "Chisq")
+```
+Với giả thuyết 
+$$
+\begin{cases}
+H_0: \text{ Mô hình 1 là hợp lý hơn}\\
+H_1: \text{ Mô hình 2 thêm biến giải thích $X_j$ vào mô hình là phù hợp}
+\end{cases}
+$$
+Kết quả cho thấy `p-value` = 0.165 (\> 5\%) vì vậy ta chưa đủ cơ sở để bác bỏ $H_0$, hay mô hình loại bỏ đi biến $X_1$ là hợp lý.
+
+**Kết luận:**
+
+Việc loại bỏ $X_1$ (Tiền mặt thanh khoản tốt) là hợp lý, vì nó không làm
+giảm đáng kể khả năng giải thích của mô hình và giúp đơn giản hóa mô
+hình.
+
+Tiếp theo ta tiến hành loại bỏ biến $X_2$ (Thặng dư hoạt động gộp) ra
+khỏi mô hình M1.
+
+### Loại bỏ biến $X_2$ ra khỏi mô hình M1 ta có mô hình M2
+
+```{r}
+mylm_M2 <- lm(Y ~ X3 + X4 + X5 + X6, data = myex1)
+summary(mylm_M2)
+```
+
+**Nhận xét:**
+
+-   RSE giảm dần qua các mô hình (0.05517 $\rightarrow$ 0.05623 $\rightarrow$ 0.05597), cho
+    thấy việc loại bỏ $X_1$ (Tiền mặt thanh khoản tốt) và $X_2$ (Thặng
+    dư hoạt động gộp) không làm giảm chất lượng dự đoán, thậm chí còn
+    giúp ta giảm rủi ro.
+
+-   Multiple R-squared giảm nhẹ khi loại bỏ các biến (0.6848 $\rightarrow$ 0.6583
+    $\rightarrow$ 0.6473), nhưng mức giảm không đáng kể, cho thấy các biến $X_1$
+    và $X_2$ không đóng góp nhiều vào việc giải thích biến thiên của
+    $Y$.
+
+-   F-statistic: 11.47 cao hơn so với các mô hình trước đó và p-value:
+    1.999e-05 cho thấy mô hình tổng thể vẫn rất có ý nghĩa thống kê.
+
+**Ý nghĩa từng biến:**
+
+-   Với biến $X_5$ (Biên EBIT) có p-value: 0.01846 và $X_6$ (Tổng nợ
+    trên doanh thu) có p-value: 0.00439 vẫn còn ý nghĩa thống kê quan
+    trọng trong mô hình.
+
+-   Các biến $X_3, X_4$ tiếp tục không có ý nghĩa thống kê (p-value \>
+    0.05). Điều này cho thấy có thể tiếp tục xem xét loại bỏ thêm các
+    biến không ý nghĩa để cải thiện mô hình.
+    
+Để so sánh 2 mô hình lồng nhau, ta dùng log-likelihood Chi-square test:
+```{r}
+anova(mylm_M2,mylm_M1,  test = "Chisq")
+```
+Kết quả cho thấy `p-value` = 0.3789 (\> 5\%) vì vậy ta chưa đủ cơ sở để bác bỏ $H_0$, hay mô hình loại bỏ đi biến $X_2$ là hợp lý.
+
+**Kết luận:**
+
+Việc loại bỏ $X_1$, $X_2$ là hợp lý, vì cả hai biến này không đóng góp
+nhiều vào mô hình và việc loại bỏ chúng làm tăng hiệu quả của mô hình.
+
+Tiếp theo ta tiến hành loại bỏ biến $X_3$ (Tỷ suất lợi nhuận biên gộp)
+ra khỏi mô hình M2.
+
+### Loại bỏ biến $X_3$ ra khỏi mô hình M2 ta có mô hình M3
+
+```{r}
+mylm_M3 <- lm(Y ~ X4 + X5 + X6, data = myex1)
+summary(mylm_M3)
+```
+
+**Nhận xét:**
+
+-   RSE giảm dần qua các mô hình (0.05517 $\rightarrow$ 0.05623 $\rightarrow$ 0.05597 $\rightarrow$
+    0.05492), cho thấy việc loại bỏ $X_1$ (Tiền mặt thanh khoản tốt) ,
+    $X_2$ (Thặng dư hoạt động gộp) và $X_3$ (Tỷ suất lợi nhuận biên gộp)
+    không làm giảm chất lượng dự đoán mà giúp mô hình tốt hơn trong việc
+    dự đoán $Y$.
+
+-   Multiple R-squared giảm nhẹ khi loại bỏ các biến (0.6848 $\rightarrow$ 0.6583
+    $\rightarrow$ 0.6473 $\rightarrow$ 0.6469), nhưng mức giảm không đáng kể, cho thấy các
+    biến $X_1$, $X_2$ và $X_3$ không đóng góp nhiều vào việc giải thích
+    biến thiên của $Y$.
+
+-   F-statistic: 15.88 cao hơn so với các mô hình trước đó và p-value:
+    4.552e-06 khẳng định rằng mô hình hiện tại có ý nghĩa thống kê cao
+    hơn các mô hình trước đó.
+
+**Ý nghĩa từng biến:**
+
+-   Với biến $X_4$ (Tỷ lệ giữa dòng tiền và doanh thu) ta có:
+
+    -   Thấy p-value: 0.021 (\< 0.05) có ý nghĩa thống kê và cần giữ lại
+        trong mô hình. Tức là dòng tiền từ hoạt động kinh doanh so với
+        tổng doanh thu của công ty có ảnh hưởng đến $Y$ (Tỷ lệ hoàn
+        vốn).
+
+    -   Hệ số $X_4$ mang giá trị âm (-0.744236), điều này có nghĩa là
+        khi $X_4$ tăng 1 đơn vị thì $Y$ giảm trung bình khoảng 0.744 đơn
+        vị (với giả định các biến khác không đổi).
+
+    -   Mối quan hệ nghịch chiều này có thể chỉ ra rằng khi tỷ lệ dòng
+        tiền so với doanh thu cao, công ty có thể đang giữ quá nhiều
+        dòng tiền hoặc quản lý dòng tiền không hiệu quả, dẫn đến tỷ lệ
+        hoàn vốn bị giảm.
+
+-   Với biến $X_5$ (Biên EBIT) ta có:
+
+    -   Thấy p-value: 8.93e-05 (\< 0.001) có ý nghĩa thống kê rất cao và
+        là biến quan trọng. Tức là khả năng sinh lời sau khi trừ đi các
+        chi phí trực tiếp từ hoạt động kinh doanh có ảnh hưởng đến $Y$
+        (Tỷ lệ hoàn vốn).
+
+    -   Hệ số $X_5$ mang giá trị dương (1.208452), điều này có nghĩa là
+        khi $X_5$ tăng 1 đơn vị thì $Y$ tăng trung bình khoảng 1.208 đơn
+        vị (với giả định các biến khác không đổi).
+
+    -   Mối quan hệ thuận chiều này có thể chỉ ra rằng biên EBIT cao
+        thường đi đôi với lợi nhuận cao, giúp gia tăng tỷ lệ hoàn vốn.
+
+-   Với biến $X_6$ (Tổng nợ trên doanh thu) ta có:
+
+    -   Thấy p-value: 5.09e-05(\< 0.001) cũng có ý nghĩa thống kê rất
+        cao và là biến quan trọng. Tức là tỷ lệ giữa tổng số nợ (ngắn
+        hạn và dài hạn) so với tổng doanh thu của công ty có ảnh hưởng
+        đến $Y$ (Tỷ lệ hoàn vốn).
+
+    -   Hệ số $X_6$ mang giá trị dương (0.029554), điều này có nghĩa là
+        khi $X_6$ tăng 1 đơn vị thì $Y$ tăng trung bình khoảng 0.0296
+        đơn vị (với giả định các biến khác không đổi).
+
+    -   Mối quan hệ thuận chiều này có thể chỉ ra rằng khả năng doanh
+        nghiệp trả lãi vay bằng lợi nhuận hoạt động tốt hơn hay khả năng
+        trả lãi tốt hơn thì tỷ lệ hoàn vốn tăng.
+        
+Để so sánh 2 mô hình lồng nhau, ta dùng log-likelihood Chi-square test:
+```{r}
+anova(mylm_M3,mylm_M2,  test = "Chisq")
+```
+Kết quả cho thấy `p-value` = 0.8598 (\> 5\%) vì vậy ta chưa đủ cơ sở để bác bỏ $H_0$, hay mô hình loại bỏ đi biến $X_3$ là hợp lý.
+
+**Tổng kết:**
+
+-   Đối với biến $X_4$ :
+
+    -   Tỷ lệ $CF/CA$ cao thường liên quan đến việc giữ quá nhiều dòng
+        tiền, thay vì tái đầu tư hiệu quả vào các hoạt động sinh lời.
+        Điều này có thể làm giảm tỷ suất hoàn vốn $Y$.
+
+    -   Tuy nhiên, kết quả này cũng có thể phản ánh một đặc điểm ngành,
+        nơi quản lý dòng tiền không hiệu quả gây ảnh hưởng đến khả năng
+        sinh lợi.
+
+$\implies$ $X_4$: *Tác động nghịch* đến $Y$ và có ý nghĩa thống kê, phản
+ánh hiệu quả quản lý dòng tiền trong ngành.
+
+-   Đối với biến $X_5$ :
+
+    -   EBIT margin là một chỉ số quan trọng đo lường khả năng sinh lợi
+        từ hoạt động cốt lõi của công ty. Biên EBIT cao đồng nghĩa với
+        việc công ty có hiệu quả kinh doanh tốt, giúp gia tăng tỷ lệ
+        hoàn vốn $Y$.
+
+    -   Trong bối cảnh ngành chế biến thực phẩm và may mặc, biên EBIT
+        cao có thể phản ánh khả năng kiểm soát chi phí tốt hoặc chiến
+        lược định giá sản phẩm hiệu quả.
+
+$\implies$ $X_5$: *Tác động mạnh mẽ và tích cực* đến $Y$, là biến quan
+trọng nhất trong mô hình, phản ánh hiệu quả hoạt động kinh doanh cốt
+lõi.
+
+-   Đối với biến $X_6$ :
+
+    -   Tỷ lệ $C/I$ thấp (khả năng trả lãi tốt hơn) thường là dấu hiệu
+        của sự ổn định tài chính, giúp cải thiện hiệu suất sử dụng vốn.
+
+    -   Biến này có vai trò quan trọng trong mô hình, phản ánh khả năng
+        quản lý chi phí nợ vay và ảnh hưởng tích cực đến khả năng sinh
+        lợi.
+
+$\implies$ $X_6$: *Tác động tích cực và ý nghĩa thống kê cao* đến $Y$,
+phản ánh khả năng quản lý chi phí lãi vay hiệu quả.
+
+**Kết luận:**
+
+-   Việc loại bỏ $X_1$, $X_2$ và $X_3$ là hợp lý, vì cả 3 biến này không
+    đóng góp nhiều vào mô hình và việc loại bỏ chúng làm tăng hiệu quả
+    của mô hình.
+
+-   Ta thấy mô hình M3 gồm các biến Tỷ lệ giữa dòng tiền và doanh thu ,
+    Biên EBIT và Tổng nợ trên doanh thu tốt hơn so với các mô hình trước
+    đó, đây là mô hình cuối cùng, vì tất cả các biến đều có ý nghĩa
+    thống kê (p-value \< 0.05) và mô hình có độ chính xác tốt.
+
+### Tính phần dư chuẩn hóa
+
+```{r}
+residuals_rstandard <- rstandard(mylm_M3)
+residuals_rstandard
+```
+
+### Vẽ normol probability plot of residuals
+
+```{r}
+qqnorm(residuals_rstandard, col = "blue")
+qqline(residuals_rstandard, col="red") 
+```
+
+-   Ta thấy có nhiều điểm trong đồ thị nằm gần đường thẳng màu đỏ, điều
+    này cho thấy rằng phần dư có thể xấp xỉ phân phối chuẩn.
+
+### Tính toán giá trị dự đoán
+
+```{r}
+residuals <- mylm_M3$residuals
+residuals 
+
+predicted_values <- mylm_M3$fitted.values
+predicted_values
+```
+
+### Vẽ biểu đồ residuals vs. predicted values
+
+```{r}
+plot(predicted_values, residuals, col = "blue",
+     xlab = "Predicted Values",
+     ylab = "Residuals",
+     main = "Residuals vs. Predicted Values")
+abline(h = 0, col = "red")
+```
+
+-   Ta thấy phần dư phân tán ngẫu nhiên xung quanh đường ngang 0 mà
+    không có hình dạng cụ thể (như hình chóp hoặc hình chữ U), điều đó
+    cho thấy rằng mô hình là hợp lý và không có vấn đề nghiêm trọng về
+    giả định tuyến tính hoặc đồng nhất phương sai.
+
+### Kết luận tổng thể
+
+-   Ta thu được mô hình $M_{ex1} \sim X_4 + X_5 + X_6$.
+
+-   Mô hình hồi quy tuyến tính bội đã cung cấp cái nhìn sâu sắc về các
+    yếu tố tài chính ảnh hưởng đến tỷ lệ hoàn vốn $Y$ của các công ty
+    trong ngành chế biến thực phẩm và may mặc tại châu Âu năm 2008.
+    Trong đó:
+
+    -   Biên EBIT $X_5$ là yếu tố quan trọng nhất, có tác động tích cực
+        mạnh mẽ đến hiệu quả sinh lợi.
+
+    -   Khả năng kiểm soát chi phí lãi vay $X_6$ cũng góp phần gia tăng
+        hiệu suất tài chính.
+
+    -   Hiệu quả quản lý dòng tiền $X_4$ cần được cải thiện, vì tác động
+        tiêu cực đến khả năng sinh lợi.
+
+-   Những kết quả này có thể giúp các doanh nghiệp trong ngành tối ưu
+    hóa hoạt động tài chính, tập trung vào việc cải thiện biên EBIT và
+    quản lý nợ vay hiệu quả hơn.
+
+## Bài thực hành 2:
+
+### Thư viện
+
+```{r, message=F}
+library(astsa)
+library(fpp2)
+```
+
+### Dữ liệu
+
+```{r}
+aust = austourists
+str(aust)
+length(aust)
+```
+
+**Mô tả:** Dữ liệu ***austourists*** là một time series về số đêm lưu
+trú hàng quý (tính bằng triệu) của khách du lịch quốc tế tại Úc trong
+giai đoạn 1999-2015. Dữ liệu có 68 giá trị.
+
+### Kiểm tra giá trị khuyết
+
+```{r}
+any(is.na(aust))
+```
+
+$\rightarrow$ Dữ liệu không có giá trị khuyết.
+
+### Trực quan hóa dữ liệu
+
+```{r}
+ts.plot(aust, col = "dodgerblue", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "gray2")
+```
+
+### Xây dựng mô hình
+
+- Đặt $Y_t$ là *time series* thể hiện cho dữ liệu ***austourists***
+-   Ta thấy biểu đồ có phương sai tương đối ổn định nhưng có yếu tố "xu
+    hướng - trend" tăng dần theo thời gian nên ta cần áp dụng difference
+    cho dữ liệu ***austourists***.
+- Số lượng đêm lưu trú có thể được xấp xỉ bởi $X_t:=\nabla Y_t$ với $\nabla Y_t = Y_t - Y_{t-1}$
+    
+```{r}
+d_aust = diff(aust)
+plot.ts(d_aust, col = "dodgerblue", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "gray2")
+```
+
+-   Sau khi loại bỏ yếu tố "xu hướng" ta thấy vẫn còn tồn tại yếu tố
+    theo mùa (tức là d_aust $\approx$ d_aust - 4), do đó toán tử
+    difference bậc D = 4 được áp dụng.
+
+```{r}
+dd_aust = diff(d_aust, 4)
+plot.ts(dd_aust, col = "blue", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "gray2")
+```
+
+-   Sau khi áp dụng difference ta thấy dữ liệu có vẻ là dừng. Ta tiến
+    hành "fitting" mô hình.
+
+```{r}
+acf2(dd_aust)
+```
+
+**Nhận xét:**
+
+-   Seasonal component: tại các seasons:
+
+    -   Ở hàm ACF, ta thấy giá trị tại độ trễ lag = 2s (với s = 4) bị
+        thay đổi đột ngột từ âm sang dương nên hàm ACF có vẻ là
+        "cut-off" tại lag = 1s.
+    -   Ở hàm PACF, ta thấy giá trị ở độ trễ lag = 2s chỉ thay đổi dần
+        dần (không đột ngột) so với lag = 1s nên hàm PACF có vẻ là
+        "tail-off" tại lags 1s, 2s, ...
+
+    $\rightarrow$ Những kết quả trên gợi ý một mô hình **SMA**(1)
+    (seasonal MA) với P = 0, Q = 1 và trong mùa (s = 4).
+
+-   Non-seasonal component: Ta thấy ở các độ trễ thấp hơn của hàm ACF và
+    PACF có vẻ như cả hai đều đang giảm dần. Điều này gợi ý cho ta mô
+    hình **ARMA**(1,1) trong các mùa, p = q = 1.
+
+Vậy, trước tiên chúng ta thử mô hình **SARIMA**(1, 1, 1)$\times$(0, 1,
+1)$_4$ trên dữ liệu `aust`.
+
+```{r}
+sarima(aust, 1,1,1, 0,1,1, 4, details=FALSE)
+```
+
+-   Ta thấy `p_value` đại diện cho giá trị thống kê trong việc kiểm tra xem
+    các hệ số như $\phi$(AR), $\theta$(MA) hoặc $\Theta$(SMA) có khác
+    biệt đáng kể so với 0 hay không.với giả thuyết:
+
+$$
+\begin{cases}
+H_0: \text{Hệ số của Biến kiểm tra }= 0\text{ hay Biến không có ý nghĩa trong mô hình} \\
+H_1: \text{Hệ số của Biến kiểm tra }\neq\text{ 0 hay Biến có ý nghĩa trong mô hình}
+\end{cases}
+$$
+
+-   Với giá trị `p_value` của mô hình `ar1` là 0.0547 \> 0.05, nên ta
+    chưa đủ cơ sở để bác bỏ $H_0$ hay mô hình `ar1` không cần thiết lắm
+    cho mô hình, ta có thể cân nhắc bỏ đi mô hình này để đơn giản hoá mô
+    hình.
+
+-   Và với `p_value` của `ma1` và `sma1` đều bằng không, ta bác bỏ giả
+    thuyết $H_0$ hay hai mô hình này là có ý nghĩa trong mô hình, và ta
+    sẽ giữ lại cả 2 biến.
+
+Ta thử mô hình thứ hai với việc bỏ đi biến `ar1` như đã cân nhắc ở trên
+
+```{r}
+sarima(aust, 0,1,1, 0,1,1, 4)
+```
+
+-   Ta thấy việc bỏ đi biến `ar1` đã làm cho các giá trị AIC, AICc, BIC
+    giảm nhẹ. Điều này cho thấy mô hình không có AR(1) có thể đơn giản
+    hơn và phù hợp hơn một chút.
+
+-   Và với biểu đồ **Standardized Residuals**, ta thấy các phần dư dao
+    động xung quanh 0 và không theo một xu hướng nào nên các giả định về
+    mặt lý thuyết được xem là thoả với mô hình.
+
+-   Biểu đồ **ACF of Residuals** có các giá trị ACF đều nằm trong khoảng
+    tin cậy, điều này cho ta thấy không có sự tự tương quan có ý nghĩa
+    trong phần dư, hay phần dư có thể được xem là White noise.
+
+-   Biểu đồ **Normal Q-Q Plot of Std Residuals** với các điểm trên biểu
+    đồ gần như nằm trên đường thẳng lý thuyết ngoại trừ vài điểm ở hai
+    đầu. Điều này chỉ ra rằng các phần dư gần như tuân theo phân phối
+    chuẩn, đáp ứng cho giả định của mô hình.
+
+-   Biểu đồ **p-values for Ljung-Box Statistic** cho thấy các giá trị
+    `p_value` ở hầu hết các lag đều lớn hơn mức ý $\alpha = 5\%$ điều
+    này cho thấy không có sự tự tương quan có ý nghĩa trong phần dư.
+
+Từ các kiểm tra ta thấy mô hình có vẻ là phù hợp và thoả hết các tính
+chất cần thiết của phần dư, nên ta sẽ sử dụng mô hình **SARIMA**(0, 1,
+1)$\times$$(0, 1, 1)_4$, cụ thể , là mô hình có dạng$$(1-B^4)(1-B)X_t=(1+\Theta B^4)(1+\theta B)W_t$$ để dự báo cho mô hình.
+
+Ta tiếp tục dự báo cho 8 quý tiếp theo với mô hình **SARIMA**(0, 1,
+1)$\times$$(0, 1, 1)_4$
+
+```{r}
+sarima.for(aust,8,0,1,1,0,1,1,4)
+```
+
+**Nhận xét:**
+
+-   Ta thấy đồ thị của dữ liệu thực tế và dữ liệu dự báo cho số đêm lưu
+    trú hàng quý (tính bằng triệu) của khách du lịch quốc tế tại Úc
+    trong giai đoạn 1999-2015 đều có xu hướng tăng trưởng ổn định theo
+    thời gian. Với số đêm lưu trú càng tăng thì cũng đồng nghĩa với việc
+    số lượng khách du lịch tại Úc tăng. Điều này cho thấy sự phát triển
+    của ngành du lịch Úc trong giai đoạn từ năm 1999 đến năm 2015, cùng
+    với kỳ vọng vẫn tiếp tục tăng trưởng trong tương lai ở năm 2016 và
+    năm 2017.
+
+-   Các giá trị dự báo vẫn có yếu tố mùa ở dữ liệu thực, đó là cao vào
+    các quý 1, giảm mạnh vào quý 2 và tăng dần ở quý 3 và quý 4. Điều
+    này cho thấy khách quốc tế thường đi du lịch Úc vào quý 1 vì quý 1 
+    nằm trong mùa hè ở Úc, là thời điểm thời tiết ấm áp và lý tưởng cho 
+    các hoạt động du lịch ngoài trời như tắm biển, thể thao dưới nước, 
+    khám phá thiên nhiên, và các lễ hội, sự kiện lớn,...
+    
+    Tóm lại với sự kết hợp giữa thời tiết thuận lợi, các lễ hội văn hóa, sự kiện thể thao lớn và thời điểm nghỉ lễ của các nước Bắc bán cầu đã biến quý 1 trở thành mùa cao điểm du lịch tại Úc.
+ 
+-   Ngược lại quý 1, thì quý 2 giảm mạnh, là quý có số lượng đêm du khách
+    lưu trú tại Úc là thấp nhất, cũng như lượng khách du lịch là rất ít. Số lượng khách du lịch      giảm mạnh ở quý 2 tại Úc có thể giải thích bởi các lý do sau:
+    
+    + Quý 2 nằm trong giai đoạn chuyển từ mùa thu (tháng 3 - tháng 5) sang mùa đông (bắt đầu từ tháng 6) nên thời tiết lạnh hơn và ít phù hợp cho các hoạt động ngoài trời, như tắm biển hoặc du lịch khám phá thiên nhiên.
+    + Sau kỳ nghỉ đông và lễ hội lớn ở Bắc bán cầu (quý 1), phần lớn du khách quốc tế trở lại công việc và học tập, dẫn đến lượng khách giảm đáng kể.
+    + Quý 2 không có nhiều kỳ nghỉ quốc tế lớn để thúc đẩy nhu cầu du lịch.
+    + So với quý 1 (có Năm mới, Australia Day, và các lễ hội mùa hè), quý 2 ít các sự kiện và lễ hội lớn hấp dẫn khách du lịch.
+    + Một số sự kiện thể thao lớn (như Australian Open) đã kết thúc, làm giảm sức hút du lịch quốc tế.
+    
+    Tóm lại sự giảm mạnh trong quý 2 là kết quả của việc thời tiết trở nên kém thuận lợi, kết thúc mùa cao điểm du lịch, và thiếu các sự kiện hoặc kỳ nghỉ lớn. Điều này tạo nên khoảng lặng trong ngành du lịch Úc trước khi tăng trở lại vào quý 3, khi thời tiết mùa xuân thuận lợi hơn.
+   
+### Xây dựng khoảng tin cậy cho mô hình    
+Dựa vào các giá trị dự báo được từ mô hình, ta sẽ xây dựng khoảng tin
+cậy 95% cho các giá trị dự báo này với
+$$\frac{\hat{Y_t}-Y_t}{SE(\hat{Y_t})}$$ tuân theo phân phối Student,
+trong đó
+
+-   $\widehat{Y_t}$ là giá trị dự báo
+
+-   $SE(\widehat{Y_t})$ là sai số chuẩn của dự báo
+
+-   $Y_t$ là giá trị được dự báo
+
+Từ đó ta có được khoảng tin cậy
+$$\widehat{Y_t} - t_{\alpha}^{n-1}\times SE(\widehat{Y_t}) < Y_t < \widehat{Y_t} + t_{\alpha}^{n-1}\times SE(\widehat{Y_t})$$
+
+Với công thức khoảng tin cậy trên ta sẽ áp vào và tính khoảng tin cậy
+cho 8 giá trị dự báo tiếp theo cho mô hình **SARIMA**$(0, 1, 1)\times(0,1, 1)_4$ trên `aust`.
+
+```{r}
+fit <- sarima.for(aust, 8,0,1,1,0,1,1,4)
+alpha = 0.05
+n = 68
+df = n-1
+z <- qt(1 - alpha/2, df)
+# Vẽ biểu đồ chỉ cho khoảng thời gian 2010-2015
+ts.plot(aust,fit$pred, col = c("dodgerblue","red3"), lwd = 1.5,
+        xlim = c(2010,2018),ylim = c(30,86), xlab = "Year", ylab = "Value")
+points(aust, col ="dodgerblue")
+points(fit$pred, col = "red3")
+U = fit$pred + z * fit$se; L = fit$pred - z * fit$se
+#
+xx = c(time(U) , rev(time(U))); yy = c(L, rev(U))
+polygon ( xx , yy , border = 8, col = gray(.6,alpha =.5))
+lines(fit$pred , type="p", col=2)
+legend("topleft", legend = c("actuary", "forecast", "confident 95%"),
+       col = c("dodgerblue", "red3", "gray60"),pch=c(1,1,NA), lwd = c(2, 2, 10))
+grid(nx = NULL, ny = NULL, col = "purple1")
+```
+
+**Nhận xét:**
+
+-   Ta thấy khoảng tin cậy càng ngày càng mở rộng, hay nói phần dự báo
+    có sự bất định khá lớn so với dữ liệu thực tế về lâu dài. Điều này
+    là vì dự báo xa hơn thường kém chính xác hơn.
+
+-   Tuy vậy mô hình vẫn giữ được mức độ tin cậy cao, đặc biệt là trong
+    thời gian ngắn hạn.
+
+**Kết luận:**
+
+-   Với mô hình **SARIMA**$(0, 1, 1)\times(0, 1, 1)_4$, các giá trị dự
+    báo của mô hình bám sát xu hướng tăng trưởng và tính chất mùa trong
+    dữ liệu thực tế. Điều này cho thấy mô hình đã tái hiện tốt các đặc
+    điểm quan trọng của dữ liệu, bao gồm xu hướng dài hạn và dao động
+    mùa vụ.
+
+-   Dải dự báo phản ánh mức độ không chắc chắn của mô hình trong việc dự
+    báo. Trong thời gian ngắn hạn, dải dự báo hẹp và hầu hết các giá trị
+    dự báo nằm gần đường thực tế, chứng tỏ mô hình có độ tin cậy cao.
+    Trong dài hạn, dải dự báo mở rộng, nhưng các giá trị dự báo vẫn nằm
+    trong phạm vi hợp lý, cho thấy mô hình vẫn duy trì độ tin cậy tương
+    đối.
+
+-   Trong giai đoạn gần cuối của dữ liệu (2015), các giá trị dự báo
+    tương đối khớp với các biến động thực tế, bao gồm cả sự tăng giảm
+    theo mùa và xu hướng tổng thể. Điều này chứng minh rằng mô hình đã
+    nắm bắt được động thái của dữ liệu và đưa ra các dự báo phù hợp.
+
+-   Tuy vậy vẫn có một số hạn chế của mô hình không thể dự đoán các yếu
+    tố bất thường (như cú sốc kinh tế, thiên tai, hoặc đại dịch) có thể
+    ảnh hưởng đến số đêm lưu trú. Sai số có thể tăng cao trong các dự
+    báo dài hạn, do sự không chắc chắn về xu hướng tương lai.
+
+-   Từ đây ta thấy giá trị dự báo mà mô hình đưa ra là phù hợp với dữ liệu
+    thực tế, đặc biệt trong giai đoạn ngắn hạn và trung hạn. Độ chính
+    xác của mô hình trong việc dự báo xu hướng và đặc điểm mùa vụ cho
+    thấy nó có thể được sử dụng làm công cụ hỗ trợ đáng tin cậy cho các
+    quyết định liên quan đến ngành du lịch Úc. Tuy nhiên, để cải thiện
+    độ tin cậy trong dài hạn, cần bổ sung các yếu tố ngoại sinh và kiểm
+    tra mô hình định kỳ để cập nhật các xu hướng mới.
+
+## Bài thực hành 3:
+### Thư viện
+```{r}
+library(astsa)
+library(forecast)
+```
+### Dữ liệu
+**Nguồn dữ liệu:** *Monthly natural gas consumption amounts - Istanbul*. (2024, March 7). Kaggle. https://www.kaggle.com/datasets/alhsan/monthly-natural-gas-consumption-amounts-istanbul
+
+```{r}
+natural_gas = read.csv("D:/Forecasting_finalproject_24_25/Natural_Gas_Consumptions.csv")
+head(natural_gas)
+names(natural_gas)
+str(natural_gas)
+dim(natural_gas)
+```
+**Mô tả:** Dữ liệu trên nói về lượng khí đốt tự nhiên sử dụng hàng tháng tính theo m³ của 39 quận tại Istanbul (một trong những thành phố lớn của Thổ Nhĩ Kỳ) từ đầu năm 2015 đến tháng 4 năm 2023. Dữ liệu gồm 3900 quan trắc và 4 cột.
+
+- `Years`: Năm quan sát;
+- `Months`: Tháng quan sát;
+- `Districts`: Quận được quan sát;
+- `Amounts_.m3.`: lượng khí đốt tự nhiên sử dụng hàng tháng tính theo m³ của 39 quận.
+
+### Kiểm tra giá trị khuyết
+```{r}
+any(is.na(natural_gas))
+```
+$\rightarrow$ Dữ liệu không có giá trị khuyết.
+
+### Xét dữ liệu lượng tiêu thụ khí đốt tự nhiên hàng tháng ở quận Adalar
+```{r}
+gas_Adalar = natural_gas[natural_gas$Districts == "Adalar", ]
+head(gas_Adalar)
+```
+### Kiểm tra giá trị ngoại lai
+```{r}
+Q1 <- quantile(gas_Adalar$Amounts_.m3., 0.25)
+Q3 <- quantile(gas_Adalar$Amounts_.m3., 0.75)
+IQR <- Q3 - Q1
+
+# Xác định ngưỡng ngoại lai
+lower_bound <- Q1 - 1.5 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Lọc các giá trị ngoại lai
+outliers <- subset(gas_Adalar, Amounts_.m3. < lower_bound | Amounts_.m3. > upper_bound)
+
+# In ra kết quả
+cat("Ngưỡng dưới:", lower_bound, "\n")
+cat("Ngưỡng trên:", upper_bound, "\n")
+cat("Số lượng giá trị ngoại lai:", nrow(outliers), "\n")
+```
+$\rightarrow$ Dữ liệu không có giá trị ngoại lai.
+
+### Trực quan hóa dữ liệu
+```{r}
+amount = gas_Adalar$Amounts_.m3.
+ts.amount = ts(amount, start = c(2015,1), deltat = 1/12)
+ts.plot(ts.amount, col = "green3", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "purple")
+```
+
+- Ta thấy dữ liệu có biên độ thay đổi rất lớn (từ nhỏ hơn 200,000 vào năm 2015 đến lớn hơn 1,200,000 vào năm 2023) nên ta cần thực hiện phép biến đổi *log* cho dữ liệu để làm giảm biên độ thay đổi của dữ liệu.
+
+```{r}
+ts.plot(log(ts.amount), col = "green3", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "purple")
+```
+
+- Sau khi làm giảm biên độ, ta thấy dữ liệu có vẻ chưa dừng nên ta cần áp dụng difference cho dữ liệu log.
+
+- Lượng tiêu thụ khí đột tự nhiên có thể được xấp xỉ bởi $X_t:=\nabla Y_t$ với $\nabla Y_t = Y_t - Y_{t-1}$
+
+```{r}
+d_amount = diff(log(ts.amount))
+ts.plot(d_amount, col = "green3", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "purple")
+```
+
+- Ta thấy rõ ràng là vẫn có sự tồn tại yếu tố theo mùa (seasonality) (tức là d_amount ≈ d_amount − 12), do đó, một toán tử difference bậc D = 12 được áp dụng.
+
+```{r}
+dd_amount = diff(d_amount, 12)
+plot.ts(dd_amount, col = "green3", lwd = 1.5)
+grid(nx = NULL, ny = NULL, col = "purple")
+```
+
+- Sau khi áp dụng difference bậc D = 12 ta thấy dữ liệu có vẻ dừng nên ta có thể tiến hành xây dựng mô hình.
+
+### Xây dựng mô hình
+```{r}
+acf2(dd_amount)
+```
+
+**Nhận xét:**
+
+-   Seasonal component: tại các seasons:
+
+    1. Ta thấy hàm sample ACF có vẻ "cut-off" ở độ trễ lag = 1s (với s = 12) và hàm sample PACF "tail-off". Điều này gợi ý mô hình **SMA**(1) cho `dd_amount`, hay **SARIMA**(0, 1, 1) cho `log(ts.amount)`.
+    2. Bên cạnh đó, ta cũng có thể thấy rằng hàm PACF có vẻ "cut-off" ở độ trễ lag = 1s (với s = 12) và hàm ACF "tail-off". Điều này gợi ý mô hình **SAR**(1) cho `dd_amount`, hay **SARIMA**(1, 1, 0) cho `log(ts.amount)`.
+
+-   Non-seasonal component: Ta thấy ở các độ trễ thấp hơn của hàm ACF và PACF có vẻ như cả hai đều đang giảm dần. Điều này gợi ý cho ta mô hình **ARMA**(1,1) trong các mùa, p = q = 1.
+
+Vậy, ta sẽ thử hai mô hình **SARIMA**$(1, 1, 1)\times(1, 1, 0)_{12}$ và **SARIMA**$(1, 1, 1)\times(0, 1, 1)_{12}$ trên dữ liệu `log(ts.amount)`.
+
+```{r}
+# SARIMA(1, 1, 1)(1, 1, 0)_12
+sarima(log(ts.amount), 1,1,1, 1,1,0, 12, details = F)
+```
+
+```{r}
+# SARIMA(1, 1, 1)(0, 1, 1)_12
+sarima(log(ts.amount), 1,1,1, 0,1,1, 12, details = F)
+```
+**Nhận xét:**
+
+-   Ta thấy `p_value` đại diện cho giá trị thống kê trong việc kiểm tra xem
+    các hệ số như $\phi$(AR), $\theta$(MA) hoặc $\Theta$(SMA) có khác
+    biệt đáng kể so với 0 hay không với giả thuyết:
+
+$$
+\begin{cases}
+H_0: \text{Hệ số của Biến kiểm tra }= 0\text{ hay Biến không có ý nghĩa trong mô hình} \\
+H_1: \text{Hệ số của Biến kiểm tra }\neq\text{ 0 hay Biến có ý nghĩa trong mô hình}
+\end{cases}
+$$
+
+- Mô hình **SARIMA**$(1, 1, 1)\times(1, 1, 0)_{12}$ có hệ số ***ar1*** có p-value = 0.2557 \> 0.05 nên ta không đủ cơ sở để bác bỏ $H_0$, nghĩa là ***ar1*** không có ý nghĩa thống kê trong mô hình, do đó ta có thể thử loại bỏ một tham số khỏi mô hình.
+- Mô hình **SARIMA**$(1, 1, 1)\times(0, 1, 1)_{12}$ có hệ số ***ar1*** với p-value$_{ar1}$ = 0.8559 \> 0.05 và ***ma1*** với p_value$_{ma1}$ = 0.4521 \> 0.05 nên ta không đủ cơ sở để bác bỏ $H_0$, nghĩa là ***ar1*** và ***ma1*** không có ý nghĩa thống kê trong mô hình nên ta có thể thử loại bỏ một hoặc hai tham số này khỏi mô hình.
+
+```{r}
+# Loại bỏ tham số ar1 khỏi mô hình SARIMA(1, 1, 1)(1, 1, 0)_12
+sarima(log(ts.amount), 0,1,1, 1,1,0, 12, details = F)
+```
+
+```{r}
+# Loại bỏ tham số ma1 khỏi mô hình SARIMA(1, 1, 1)(1, 1, 0)_12
+sarima(log(ts.amount), 1,1,0, 1,1,0, 12, details = F)
+```
+
+```{r}
+# Loại bỏ tham số ma1 khỏi mô hình SARIMA(1, 1, 1)(0, 1, 1)_12
+sarima(log(ts.amount), 1,1,0, 0,1,1, 12, details = F)
+```
+
+```{r}
+# Loại bỏ tham số ar1 khỏi mô hình SARIMA(1, 1, 1)(0, 1, 1)_12
+sarima(log(ts.amount), 0,1,1, 0,1,1, 12, details = F)
+```
+
+```{r}
+# Loại bỏ hai tham số ar1 và ma1 khỏi mô hình SARIMA(1, 1, 1)(0, 1, 1)_12
+sarima(log(ts.amount), 0,1,0, 0,1,1, 12, details = F)
+```
+
+- Sau khi thử các mô hình trên ta thấy cả ba tiêu chí AIC, AICc và BIC của mô hình **SARIMA**$(0, 1, 1)\times(0, 1, 1)_{12}$ đều thấp hơn các mô hình còn lại nên ta nhận thấy mô hình **SARIMA**$(0, 1, 1)\times(0, 1, 1)_{12}$ là phù hợp nhất.
+
+```{r}
+# Kiểm tra lại với hàm auto.arima
+auto.arima(log(ts.amount), seasonal = TRUE, stepwise = TRUE,
+           approximation = FALSE, trace = FALSE)
+```
+
+$\Rightarrow$ Vậy, **SARIMA**$(0, 1, 1)\times(0, 1, 1)_{12}$ là mô hình phù hợp nhất để tiến hành dự báo.
+
+### Kiểm tra residuals
+```{r}
+sarima(log(ts.amount), 0,1,1, 0,1,1, 12)
+```
+
+**Nhận xét:**
+
+- Ở biểu đồ ***Standardized Residuals*** ta thấy các phần dư (residuals) chỉ dao động quanh giá trị trung bình 0 và không theo một xu hướng nào nên các giả định về mặt lý thuyết được xem là thoả với mô hình (phù hợp với White noise).
+
+- Ở đồ thị ***ACF of Residuals*** ta thấy các giá trị ở độ trễ lag = 6, 8, 11 có hơi vượt khỏi khoảng tin cậy nhưng nhìn chung đa số các giá trị phần dư vẫn nằm trong khoảng tin cậy, điều này cho thấy các phần dư vẫn phù hợp với White noise.
+
+- Biểu đồ ***Normal Q-Q Plot of Std Residuals*** với các điểm trên biểu đồ hầu như nằm trên đường thẳng lý thuyết ngoại trừ vài điểm ở hai đầu. Điều này chỉ ra rằng các phần dư gần như tuân theo phân phối chuẩn, đáp ứng cho giả định của mô hình.
+
+### Dự báo cho 12 tháng tiếp theo (5/2023 - 4/2024)
+```{r}
+sarima.for(log(ts.amount), 0,1,1, 0,1,1, 12, n.ahead = 12)
+```
+
+**Nhận xét:**
+
+- Ta thấy biểu đồ của dữ liệu thực tế và dữ liệu dự báo cho 12 tháng tiếp theo (từ tháng 5 năm 2023 đến tháng 4 năm 2024) về khí đốt tự nhiên được sử dụng ở quận Adalar của Thổ Nhĩ Kỳ đều có xu hướng ổn định và ở kết quả dự báo vẫn tồn tại yếu tố theo mùa như dữ liệu thực, lượng tiêu thụ thấp vào các tháng 5, 6, 7, 8, 9, 10 và cao ở các tháng 11, 12, 1, 2, 3.
+
+- Lượng tiêu thụ khí đốt tự nhiên của dữ liệu thực tế cũng như dữ liệu dự báo hầu hết đều dao động trong khoảng từ 12.0 đến 14.0.
+
+- Theo kết quả dự báo, lượng tiêu thụ khí đốt tự nhiên cao vào các tháng từ tháng 10 đến tháng 3 năm sau và đặc biệt cao vào các tháng 11, 12, 1, 2 (tương tự với xu hướng của dữ liệu thực tế). Do vào các tháng này đang là không khí mùa đông, khí hậu lạnh giá (nhiệt độ thường dưới $1^oC$), người dân cần sử dụng nhiều khí đốt tự nhiên để sưởi ấm cũng như cần nước nóng để sinh hoạt, ngoài ra còn dùng để sản xuất điện, nấu ăn,...
+
+- Lượng tiêu thụ khí đốt tự nhiên thấp vào các tháng từ tháng 5 đến tháng 10 và thấp nhất vào các tháng 6, 7, 8, 9. Do vào khoảng tháng 6 đến tháng 9 đang là không khí mùa hè, khí hậu ấm áp, thời tiết thuận lợi nên không cần sưởi ấm và nguồn nước cũng mát mẻ thuận tiện cho việc sinh hoạt, tuy nhiên vẫn cần khí đốt tự nhiên để sản xuất điện và nấu ăn,...
+
+### Xây dựng khoảng tin cậy cho mô hình
+
+Dựa vào các giá trị dự báo được từ mô hình, ta sẽ xây dựng khoảng tin cậy 95% cho các giá trị dự báo này với $$\frac{\hat{Y_t}-Y_t}{SE(\hat{Y_t})}$$ tuân theo phân phối Student, trong đó
+
+-   $\widehat{Y_t}$ là giá trị dự báo;
+
+-   $SE(\widehat{Y_t})$ là sai số chuẩn của dự báo;
+
+-   $Y$ là giá trị được dự báo.
+
+Từ đó ta có được khoảng tin cậy $$\widehat{Y_t} - t_{\alpha}^{n-1}\times SE(\widehat{Y_t}) < Y_t < \widehat{Y_t} + t_{\alpha}^{n-1}\times SE(\widehat{Y_t})$$
+
+Với công thức khoảng tin cậy trên ta sẽ áp vào và tính khoảng tin cậy cho 12 giá trị dự báo tiếp theo cho mô hình **SARIMA**$(0, 1, 1)\times(0, 1, 1)_{12}$ trên `log(ts.amount)`.
+
+```{r}
+model_sa = sarima.for(log(ts.amount), 0,1,1, 0,1,1, 12, n.ahead = 12)
+
+alpha = 0.05
+n = length(ts.amount)
+df = n-1
+z <- qt(1 - alpha/2, df)
+# Vẽ biểu đồ chỉ cho khoảng thời gian 2020-2022
+ts.plot(log(ts.amount),model_sa$pred, col = c("dodgerblue","red3"), lwd = 1.5,
+        xlim = c(2020,2024.5),ylim = c(11,15), xlab = "Year", ylab = "Value")
+points(log(ts.amount), col ="dodgerblue")
+points(model_sa$pred, col = "red3")
+U = model_sa$pred + z * model_sa$se
+L = model_sa$pred - z * model_sa$se
+#
+xx = c(time(U) , rev(time(U))); yy = c(L, rev(U))
+polygon ( xx , yy , border = 8, col = gray(.6,alpha =.5))
+lines(model_sa$pred , type="p", col=2)
+legend("topleft", legend = c("Giá trị thực", "Giá trị dự báo", "Khoảng tin cậy 95%"),
+       col = c("dodgerblue", "red3", "gray60"),pch=c(1,1,NA), lwd = c(2, 2, 10))
+grid(nx = NULL, ny = NULL, col = "purple1")
+```
+
+**Nhận xét:**
+
+- Ta thấy khoảng tin cậy càng mở rộng theo thời gian, điều này là bình thường đối với các dự báo dài hạn vì dự báo dài hạn thường kém chính xác hơn dự báo ngắn hạn.
+
+- Các điểm dự báo đều nằm trong khoảng tin cậy cho thấy mô hình dự báo khá tốt.
+
+- Tuy nhiên, dải dự báo ở các tháng 6, 7, 8, 9 có phần rộng hơn so với tháng 10, 11 là do mô hình bị ảnh hưởng của các dữ liệu thực của những năm trước, các dữ liệu không có xu hướng nhất định qua các năm (năm 2020, dữ liệu của 4 tháng này có xu hướng đi lên nhưng năm 2021 dữ liệu lại có xu hướng giảm và năm 2022 dữ liệu tương đối ổn định qua 4 tháng) dẫn đến khoảng tin cậy bị rộng, còn ở tháng 10, 11 các dữ liệu đều có xu hướng tăng nên khoảng tin cậy hẹp hơn. Do đó, mô hình dự đoán các tháng 10, 11 có phần chính xác hơn so với các tháng 6, 7, 8, 9.
+
+**Kết luận:**
+
+- Mô hình **SARIMA**$(0, 1, 1)\times(0, 1, 1)_{12}$ đã đưa ra kết quả dự báo về lượng tiêu thụ khí đốt tự nhiên ở quận Adalar trong 12 tháng tiếp theo tương đối khớp với xu hướng của các giá trị thực cũng như có yếu tố theo mùa, đạt các giá trị thấp vào các tháng mùa hè và đạt giá trị cao vào các tháng mùa đông.
+
+- Giá trị dự báo bắt đầu từ năm 2023 và tiếp tục vào năm 2024 với chu kỳ và mức dao động tương tự như dữ liệu thực tế. Điều này chứng minh rằng mô hình đã nắm bắt được động thái của dữ liệu và đưa ra các dự báo phù hợp.
+
+- Dải dự báo phản ánh mức độ không chắc chắn trong việc dự báo. Ở các tháng 6, 7, 8, 9, dải dự báo có phần rộng hơn so với các tháng 10, 11 mặc dù thời gian dự báo ngắn hơn, cho thấy mô hình dự báo chưa chính xác bằng dự báo ở tháng 10, 11 do chịu ảnh hưởng từ các dữ liệu trước nhưng nhìn chung các kết quả dự báo vẫn đảm bảo khớp với đường thực tế nên mô hình vẫn có độ tin cậy khá cao. Trong thời gian dài hạn, khoảng tin cậy bị mở rộng nhưng các giá trị dự báo vẫn nằm trong phạm vi hợp lý, cho thấy mô hình vẫn duy trì độ tin cậy tương đối.
+
+- Tuy nhiên, mô hình vẫn có hạn chế trong việc dự báo các yếu tố bất thường như biến đổi khí hậu, cú sốc kinh tế, thiên tai,... có thể ảnh hưởng đến lượng tiêu thụ khí đốt. Các phần dư có thể tăng cao trong các dự báo dài hạn, do sự không chắc chắn về xu hướng tương lai. Do đó, để cải thiện khoảng tin cậy trong thời gian dài hạn cần bổ sung cho mô hình các yếu tố ngoại sinh và kiểm tra mô hình định kỳ để cập nhật các xu hướng mới.
