@@ -1,7 +1,7 @@
 # Phân tích \& Dự báo Chuỗi Thời gian với SARIMA
 ## Giới thiệu
-Đây là project được thực hiện trong môn học *Dự báo* tại Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM. 
-Mục tiêu chính của project là phân tích và dự báo lượng khách quốc tế đến Úc bằng mô hình \textbf{chuỗi thời gian (SARIMA)}.
+Đây là project được thực hiện trong môn học **Dự báo** tại Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM. 
+Mục tiêu chính của project là phân tích và dự báo lượng khách quốc tế đến Úc bằng mô hình **chuỗi thời gian (SARIMA)**.
 * Bộ dữ liệu gồm số lượng khách quốc tế đến Úc theo tháng.
 * Đặc điểm dữ liệu: có xu hướng (trend) và tính mùa vụ (seasonality).
 * Các bước tiền xử lý dữ liệu:
@@ -30,13 +30,13 @@ Mục tiêu chính của project là phân tích và dự báo lượng khách q
 
 
 ## Công cụ \& Kỹ năng
-* R: \texttt{forecast}, \texttt{TSA}, \texttt{ggplot2}.
+* R: forecast, TSA, ggplot2.
 * Phân tích chuỗi thời gian: kiểm định dừng, nhận diện mùa vụ, tương quan tự động.
 * Xây dựng mô hình: ARIMA, SARIMA.
 * Trực quan hóa dữ liệu \& viết báo cáo phân tích.
 
 ## Thành viên nhóm
- \textbf{Đoàn Thị Kỳ Duyên} (phụ trách chính Bài thực hành 2)
+* **Đoàn Thị Kỳ Duyên** (phụ trách chính Bài thực hành 2)
 * Võ Thị Hồng Gấm
 * Đàm Thị Hà
 * Lê Bá Hải
